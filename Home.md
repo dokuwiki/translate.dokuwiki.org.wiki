@@ -1,0 +1,1 @@
+Welcome to the dokuwiki-translation wiki!
