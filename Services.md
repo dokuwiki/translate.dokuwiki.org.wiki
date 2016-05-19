@@ -3,9 +3,9 @@
 Documentation: http://symfony.com/doc/current/book/service_container.html
 
 Path to service configuration:
-`/src/org/dokuwiki/translatorBundle/Resources/config/services.yml`
+[`/src/org/dokuwiki/translatorBundle/Resources/config/services.yml`](https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Resources/config/services.yml)
 
-(parameters in the configuration are defined in `/app/config/parameters.yml`)
+(parameters in the configuration have to be defined in [`/app/config/parameters.yml`](https://github.com/dokufreaks/dokuwiki-translation/blob/master/app/config/parameters.yml.dist))
 
 Per service key name a short explanation:
 
@@ -24,48 +24,45 @@ Per service key name a short explanation:
 
 
  * **plugin_name_validator**: PluginNameValidator object
-        class: "%plugin_name_validator.class%"
-        tags:
-            - { name: validator.constraint_validator, alias: dwplugin }
-        calls:
-            - [setApi, [@doku_wiki_repository_api]]
 
- * **language_manager**:
-        class: "%language_manager.class%"
+    Validates plugin name. Used by the PluginName constraint via alias 'dwplugin'. This constraint is applied in `/src/org/dokuwiki/translatorBundle/Resources/config/validation.yml`
+        
+ * **language_manager**: LanguageManager object
 
+    Parse language files as found in a repository. Find language of visitor.
 
+ * **git_service**: GitService
+ 
+    Open/clone repositories, giving GitRepository objects. Access to the git binary 
 
- * **git_service**:
-        class: org\dokuwiki\translatorBundle\Services\Git\GitService
-        arguments: ["%git_bin%", "%command_timeout%"]
+ * **mail_service**: MailService
+    
+    Mailer with Twig template support
 
- * **mail_service**:
-        class: org\dokuwiki\translatorBundle\Services\Mail\MailService
-        arguments: [@mailer, @twig, "%mailer_from%", @logger]
+ * **git_hub_service**: GitHubService
 
- * **git_hub_service**:
-        class: org\dokuwiki\translatorBundle\Services\GitHub\GitHubService
-        arguments: ["%git_hub_token%", "%data%", "%git_hub_url%"]
+    Access to Github api
 
- * **git_hub_status_service**:
-        class: org\dokuwiki\translatorBundle\Services\GitHub\GitHubStatusService
-        arguments: []
+ * **git_hub_status_service**: GitHubStatusService
+    
+    Check availability of Github
 
- * **user_translation_validator_factory**:
-        class: org\dokuwiki\translatorBundle\Services\Language\UserTranslationValidatorFactory
-        arguments: [@validator]
+ * **user_translation_validator_factory**: UserTranslationValidatorFactory
+    
+    Provides a UserTranslationValidator used for checking submitted translations
 
- * **translation_preparer**:
-        class: org\dokuwiki\translatorBundle\Services\Language\TranslationPreparer
-        arguments: [@validator]
+ * **translation_preparer**: TranslationPreparer
+    
+    Prepare the data for the translation form
 
- * **doku_wiki_toolbar_extension**:
-        class: org\dokuwiki\translatorBundle\Twig\DokuWikiToolbarExtension
-        tags:
-            - { name: twig.extension }
+ * **doku_wiki_toolbar_extension**: DokuWikiToolbarExtension
+    
+    Extension of Twig: registers a simple function dokuWikiToolbar() that includes a template file. Usage: `{{ dokuWikiToolbar() }}`
 
- * **highlight_whitespace**:
+ * **highlight_whitespace**: HighlightWhitespaceExtension
 
+    Extension of Twig: mark whitespaces with colors to notice translators. Usage: `{{ your.text|highlight_whitespace }}`
+    
  * **listener.before_controller**:
    ?
        
