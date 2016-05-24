@@ -2,12 +2,45 @@
 
 Documentation: http://symfony.com/doc/current/book/service_container.html
 
+### Define via a configuration file
 Path to service configuration:
 [`/src/org/dokuwiki/translatorBundle/Resources/config/services.yml`](https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Resources/config/services.yml)
 
 (parameters in the configuration have to be defined in [`/app/config/parameters.yml`](https://github.com/dokufreaks/dokuwiki-translation/blob/master/app/config/parameters.yml.dist))
 
-Per service key name a short explanation:
+### Usage
+Service can be obtained from the service container ([docs](http://symfony.com/doc/current/book/service_container.html)) by using the id of the service. (All the available services can be seen in the generated cache file `app/cache/dev/appDevDebugProjectContainer.php`)
+
+- for commands: available when extending ContainerAwareCommand
+```php
+class UpdateCommand extends ContainerAwareCommand {
+    ...
+    $yourservice = $this->getContainer()->get('your_service_by_id');
+    $repositoryManager = $this->getContainer()->get('repository_manager');
+    ...
+}
+```
+- for controllers: A Controller contains a container, reachable via shortcut `get()`
+```php
+class PluginController extends Controller {
+    ...
+    $yourservice = $this->get('your_service_by_id');
+    $validatorFactory = $this->get('user_translation_validator_factory');
+    ...
+}
+```
+- for services: Add another service as argument (which are defined in the service configuration file)
+```yml
+ your_service:
+        class: org\dokuwiki\translatorBundle\Services\YourService
+        arguments: [@your_other_service_by_id]
+ mail_service:
+        class: org\dokuwiki\translatorBundle\Services\Mail\MailService
+        arguments: [@mailer, @twig, "%mailer_from%", @logger]
+```
+
+### Additional Services Defined for Translation Tool
+Per service id a short explanation:
 
  *  **repository_manager**: RepositoryManager object
 
