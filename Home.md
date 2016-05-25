@@ -12,3 +12,4 @@ It reads the current translation from a git repository. The translations are cre
 * [[Git interaction]]
 * [[Language file processing]]
 * [[Services]]
+* [[Commands]]
