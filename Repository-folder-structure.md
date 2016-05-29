@@ -19,7 +19,7 @@ Some highlights:
       * `config` - Config files for routing, services and validation
       * `public` - folders with respectively images, js and less files		
       * `views` - folders with Twig template files like `*.html.twig` or `*.txt.twig`
-    * `Services` - 
+    * `Services` (see [[Services]])
       * `DokuWikiRepositoryAPI` - retrieve info from plugin repository at dokuwiki.org
       * `Git` - Wraps git commands
       * `GitHub` - Github interaction
