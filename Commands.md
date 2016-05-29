@@ -15,13 +15,10 @@ php app/console dokuwiki:add [...your arguments...]
 ```
 
 The translation tool runs two cron jobs, the other commands are for manual administration tasks.
-```
-10  0 * * * php /var/www/translate/htdocs/app/console dokuwiki:updateDwApi --env=prod
-*/5 * * * * php /var/www/translate/htdocs/app/console dokuwiki:updateGit --env=prod
-```
+
 See also 
  * [[Cronjob overview]]
- * https://www.dokuwiki.org/teams:translate-tool
+ * Administration tasks: https://www.dokuwiki.org/teams:translate-tool
 
 
 ## Documentation per command
