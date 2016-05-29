@@ -38,5 +38,6 @@ Some highlights:
 
 ## Documentation
 How to use 
+* Routing: http://symfony.com/doc/current/book/routing.html (router, url generation)
 * Doctrine: Object-relational mapping from PHP to database, see http://symfony.com/doc/current/book/doctrine.html
 * Twig: Templating language, see http://symfony.com/doc/current/book/templating.html
