@@ -13,3 +13,4 @@ It reads the current translation from a git repository. The translations are cre
 * [[Language file processing]]
 * [[Services]]
 * [[Commands]]
+* [[Components] of Symphony used for the Tool
