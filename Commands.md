@@ -9,7 +9,7 @@ Available custom commands for the translation tool:
  * `dokuwiki:updateGit`                -    Update git repositories
  * `dokuwiki:updateLanguages`          -    Updates all language information from local repository
 
-Usage
+**Usage**
 ```
 php app/console dokuwiki:add [...your arguments...]
 ```
@@ -19,7 +19,10 @@ The translation tool runs two cron jobs, the other commands are for manual admin
 10  0 * * * php /var/www/translate/htdocs/app/console dokuwiki:updateDwApi --env=prod
 */5 * * * * php /var/www/translate/htdocs/app/console dokuwiki:updateGit --env=prod
 ```
-(runs at 0:10 (midnight) and every 5 minutes)
+See also 
+ * [[Cronjob overview]]
+ * https://www.dokuwiki.org/teams:translate-tool
+
 
 ## Documentation per command
 
