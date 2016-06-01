@@ -6,11 +6,11 @@ It reads the current translation from a git repository. The translations are cre
 ## Read more!
 * [[Translation process]]
 * [[CronJob overview]]
-* [[Data folder structure]]
 * [[Repository folder structure]]
-* [[Translation file format]]
-* [[Git interaction]]
+* [[Data folder structure]]
+  * [[Translation file format]]
 * [[Language file processing]]
+* [[Git interaction]]
 * [[Services]]
 * [[Commands]]
 * [[Components]] of Symphony used for the Tool
