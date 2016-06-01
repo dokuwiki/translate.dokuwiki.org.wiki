@@ -1,3 +1,5 @@
+Data folder is configured in `/app/config/parameters.yml`(`.dist`).
+
 The data folder has the structure **`<type>/<name>`**.
 Currently there are two types, core and plugin. Some examples are:
 * plugin/data
