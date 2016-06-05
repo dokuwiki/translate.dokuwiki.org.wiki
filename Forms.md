@@ -41,7 +41,7 @@ Saving the content of the form is performed with url `/translate/save` by Transl
  - check sent data
  - validate translation by using [UserTranslationValidatorFactory][12] (a [[service|Services]]), which uses the [UserTranslationValidator][13]
  - if errors call again TranslationController->translate()
- - store translation change as [TranslationUpdateEntity][14] with Repository->addTranslationUpdate()
+ - store translation change as [TranslationUpdateEntity][14] and `[datafolder]/updates/<id>.update` with Repository->addTranslationUpdate()
  - forward to thanks page
 
 [10]: https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Controller/TranslationController.php
