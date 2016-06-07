@@ -19,7 +19,7 @@ Regulary [[Cronjobs|CronJob Overview]]:
     * create dir if not existing, set lock
     * update from remote: 
        * if repository exists, pull changes and push to fork, else:   
-       * create remote fork (if github)
+       * create remote fork (if github) in the account https://github.com/dokuwiki-translate
        * create local clone in `[datafolder]/<type>/<name>/repository`
        * if fork or clone fails, delete whole `[datafolder]/<type>/<name>/` folder
     * if success: 
@@ -38,12 +38,12 @@ Regulary [[Cronjobs|CronJob Overview]]:
        * commit the additions to local git
        * remoteadd 'github', branch 'lang_update_<id>', checkout, push to 'github'
        * create pull request
-     * if failed:
+    * if failed:
        * set error and set error mail
-     * remove temporary folder
-
-     Finalize by sending all the mail in the spool.
-
+    * remove temporary folder
+    
+    Finalize by sending all the mail in the spool.
+    
 
 * At start of every day:
      
