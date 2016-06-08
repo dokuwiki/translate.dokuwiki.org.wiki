@@ -4,7 +4,7 @@ The translation process is divided with the following steps:
 2.   a. The author confirms the activation mail (`/plugin/{name}/activate/{key}`) (repository state: initialProcessing)
 
     b. *alternative*: server admin adds plugin directly using `dokuwiki:add` command (repository state: initialProcessing)
-3. Get the extension from a Git repository
+3. Regular cronJob creates a remote fork and a local git clone of the extension from its Git repository
 4. Process the translation files to a local format
 5. User creates a new translation (`/translate/plugin/<name>`) - See [[Translation Form|Forms#translation-form]]
     
@@ -14,7 +14,9 @@ The translation process is divided with the following steps:
 Regulary [[Cronjobs|CronJob Overview]]:
 * Every 5 min:
 
-    For repositories(>agetoupdate,max updateperrun and \<max errors ) perform: Repository->update() 
+    For all repositories which: *>agetoupdate,max updateperrun and \<max errors*  perform: 
+    
+    Repository->update() 
     * basepath: `[datafolder]/<type>/<name>` e.g. `[datafolder]/plugin/indexmenu` 
     * create dir if not existing, set lock
     * update from remote: 
@@ -28,7 +30,16 @@ Regulary [[Cronjobs|CronJob Overview]]:
     * if failed:
        * set error and sent error mail
     
-    For all TranslationUpdateEntities with state 'undone' perform:
+    If Repository had changes, do update to language files stored locally from this repository:
+    * Retrieve extension or core specific array of folders with language files
+    * Search 'en/' and the other language folders in these folders  
+    * Collect per language the files: 
+       * `.php`-files are parsed with [LanguageFileParser][1] as [LocalText][2] of type 'array', including an AuthorList
+       * `.txt`-files are parsed as LocalText of type 'markup'
+    * Use the RepositoryStats service to clear stats for this Repository
+    * Use the RepositoryStats service to create per language of the Repository a LanguageStatsEntity with a score
+    
+    For all TranslationUpdateEntities with state 'undone'(i.e. stored translations from users) perform:
     * get its Repository
     * create patch and sent it
        * make folder `[datafolder]/<type>/<name>/tmp`
@@ -48,4 +59,7 @@ Regulary [[Cronjobs|CronJob Overview]]:
 * At start of every day:
      
      Update info from pluginrepo
+
+[1]: https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Language/LanguageFileParser.php
+[2]: https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Language/LocalText.php
 
