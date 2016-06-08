@@ -5,7 +5,7 @@ The translation process is divided with the following steps:
 
     b. *alternative*: server admin adds plugin directly using `dokuwiki:add` command (repository state: initialProcessing)
 3. Regular cronJob creates a remote fork and a local git clone of the extension from its Git repository
-4. Process the translation files to a local format
+4. This regular cronJob process subsequently the translation files to a local format of serialized LocalText arrays
 5. User creates a new translation (`/translate/plugin/<name>`) - See [[Translation Form|Forms#translation-form]]
     
     Results in TranslationUpdateEntity added with an id and state 'undone' and the translation stored in `[datafolder]/<type>/<name>/updates/<id>.update`
@@ -58,7 +58,7 @@ Regulary [[Cronjobs|CronJob Overview]]:
 
 * At start of every day:
      
-     Update info from pluginrepo
+     Update info from the [(old) pluginrepo api](https://www.dokuwiki.org/plugin:repository:api#old_repository_api) and store serialized arrays of Repositories in `[datafolder]/dokuwikiRepositoryAPI.ser`
 
 [1]: https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Language/LanguageFileParser.php
 [2]: https://github.com/dokufreaks/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Language/LocalText.php
