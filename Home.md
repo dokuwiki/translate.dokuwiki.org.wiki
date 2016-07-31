@@ -8,7 +8,6 @@ It reads the current translation from a git repository. The translations are cre
 * [[CronJob overview]]
 * [[Repository folder structure]]
 * [[Data folder structure]]
-  * [[Translation file format]]
 * [[Language file processing]]
 * [[Git interaction]]
 * [[Services]]
