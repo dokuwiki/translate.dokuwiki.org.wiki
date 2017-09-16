@@ -1,9 +1,11 @@
 The translation process is divided with the following steps:
 
 1. An author add plugin to the tool (`/plugin`) (repository state: waiting) - See [[Add New Plugin Form|Forms#add-new-plugin-form]]
-2.   a. The author confirms the activation mail (`/plugin/{name}/activate/{key}`) (repository state: initialProcessing)
+2. two ways:
+   
+   a. The author confirms the activation mail (`/plugin/{name}/activate/{key}`) (repository state: initialProcessing)
 
-    b. *alternative*: server admin adds plugin directly using `dokuwiki:add` command (repository state: initialProcessing)
+   b. *alternative*: server admin adds plugin directly using `dokuwiki:add` command (repository state: initialProcessing)
 3. Regular cronJob creates a remote fork and a local git clone of the extension from its Git repository
 4. This regular cronJob process subsequently the translation files to a local format of serialized LocalText arrays
 5. User creates a new translation (`/translate/plugin/<name>`) - See [[Translation Form|Forms#translation-form]]
