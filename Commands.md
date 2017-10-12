@@ -7,7 +7,7 @@ Available custom commands for the translation tool:
  * `dokuwiki:softReset`                -    Reset lock, tmp folder, error count and last updated
  * `dokuwiki:updateDwApi`              -    Update cache from dokuwiki api
  * `dokuwiki:updateGit`                -    Update git repositories
- * `dokuwiki:updateLanguages`          -    Updates all language information from local repository
+ * `dokuwiki:updateLanguages`          -    Updates all language information from local repository. Needed if changing the stored translations objects (e.g. due changes in LanguageFileParser, LocalText)
 
 **Usage**
 ```
