@@ -20,6 +20,7 @@ See also
  * [[Cronjob overview]]
  * Administration tasks: https://www.dokuwiki.org/teams:translate-tool
 
+For running a command in production you should add ` --env=prod` to the command.
 
 ## Documentation per command
 
