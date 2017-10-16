@@ -11,5 +11,6 @@ It reads the current translation from a git repository. The translations are cre
 * [[Git interaction]]
 * [[Services]]
 * [[Commands]]
+* [Maintainance](https://www.dokuwiki.org/teams:translate-tool)-HowTo at dokuwiki.org
 * [[Components]] of Symphony used for the Tool
 * [[Forms]]
