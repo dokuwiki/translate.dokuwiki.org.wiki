@@ -5,8 +5,8 @@ Available custom commands for the translation tool:
  * `dokuwiki:deleteRepo`               -    Delete a repository
  * `dokuwiki:setup`                    -    Prepare software for first run
  * `dokuwiki:softReset`                -    Reset lock, tmp folder, error count and last updated
- * `dokuwiki:updateDwApi`              -    Update cache from dokuwiki api
- * `dokuwiki:updateGit`                -    Update git repositories
+ * `dokuwiki:updateDwApi`              -    Update cache from dokuwiki api (daily cron job)
+ * `dokuwiki:updateGit`                -    Update git repositories (regular cron job)
  * `dokuwiki:updateLanguages`          -    Updates all language information from local repository. Needed if changing the stored translations objects (e.g. due changes in LanguageFileParser, LocalText)
 
 **Usage**
