@@ -3,11 +3,14 @@ All available commands for the Symphony framework could be listed using `php app
 Available custom commands for the translation tool:
  * `dokuwiki:add`                      -    Adds a repository
  * `dokuwiki:deleteRepo`               -    Delete a repository
+ * `dokuwiki:editRepo`                 -    Let edit some properties of repository. Supported: giturl, branch, state, email, englishReadonly
  * `dokuwiki:setup`                    -    Prepare software for first run
+ * `dokuwiki:showStats`                -    Show some statistics for maintenance 
  * `dokuwiki:softReset`                -    Reset lock, tmp folder, error count and last updated
  * `dokuwiki:updateDwApi`              -    Update cache from dokuwiki api (daily cron job)
- * `dokuwiki:updateGit`                -    Update git repositories (regular cron job)
+ * `dokuwiki:updateGit`                -    Update local git repositories and send pending translations (regular cron job)
  * `dokuwiki:updateLanguages`          -    Updates all language information from local repository. Needed if changing the stored translations objects (e.g. due changes in LanguageFileParser, LocalText)
+
 
 **Usage**
 ```
@@ -50,6 +53,19 @@ Arguments:
  type  plugin or core
  name  repository name
 ```
+
+php app/console help **dokuwiki:editRepo**
+```
+Usage:
+  dokuwiki:editRepo <type> <name> <property> <value>
+
+Arguments:
+  type                     plugin, template or core
+  name                     repository name
+  property                 property name
+  value                    string or true/false
+```
+
 php app/console help **dokuwiki:updateLanguages**
 ```
 Usage:
@@ -60,6 +76,12 @@ php app/console help **dokuwiki:setup**
 ```
 Usage:
  dokuwiki:setup
+```
+
+php app/console help **dokuwiki:showStats**
+```
+Usage:
+  dokuwiki:showStats
 ```
 
 php app/console help **dokuwiki:softReset**
