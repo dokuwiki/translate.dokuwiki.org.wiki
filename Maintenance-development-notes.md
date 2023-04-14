@@ -9,7 +9,7 @@ Makes from entities the database structure. https://symfony.com/doc/4.4/doctrine
  - `bin/console doctrine:migrations:status` shows status of the migrations
 
 **Create and apply migrations for changes:**
- - `bin/console make:migration` symfony manner do `doctrine:migrations:diff` for making a migration file.
+ - `bin/console make:migration` symfony manner does `doctrine:migrations:diff` for making a migration file.
  - `bin/console doctrine:migrations:diff` create a database migration from the differences between entity mapping and database. Check the generated class. Especially if existing data should be moved/converted extra work is typically needed.
 
 - `bin/console doctrine:migrations:migrate` This command executes all migration files that have not already been run against your database. You should run this command on production when you deploy to keep your production database up-to-date.
