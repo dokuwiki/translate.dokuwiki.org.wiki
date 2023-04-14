@@ -29,7 +29,7 @@ Assumes that production is up-to-date.
 
 Results of selects are automatic listed. For listing of results of other sql commands add the `--force-fetch` option.
 - `php bin/console dbal:run-sql 'SELECT * FROM repository'`
-- `php bin/console doctrine:query:sql 'SHOW TABLES' --force-fetch`
+- `php bin/console dbal:run-sql 'SHOW TABLES' --force-fetch`
 - `php bin/console dbal:run-sql 'DESC repository' --force-fetch`
 
 
