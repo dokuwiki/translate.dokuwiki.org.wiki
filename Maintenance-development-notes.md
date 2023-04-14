@@ -43,8 +43,7 @@ Results of selects are automatic listed. For listing of results of other sql com
 
 **Backup**
 
- - `mysqldump -u translate -p translate > translate_db_backup.sql`
-
+ - `mysqldump -u translate -p --no-tablespaces translate > translate_db_backup_20230414.sql`
 
 **More readings:**
 
