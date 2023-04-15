@@ -14,7 +14,7 @@ Makes from entities the database structure. https://symfony.com/doc/4.4/doctrine
 
 - `bin/console doctrine:migrations:migrate` This command executes all migration files that have not already been run against your database. You should run this command on production when you deploy to keep your production database up-to-date.
  - `bin/console doctrine:migrations:execute` run a single migration
-
+ - `bin/console doctrine:migrations:migrate prev` go to previous version, so uses down part of a migration
 **Validate**:
 
  - `bin/console doctrine:schema:validate` to validate the entity mapping is correct and in sync
@@ -43,7 +43,8 @@ Results of selects are automatic listed. For listing of results of other sql com
 
 **Backup**
 
- - `mysqldump -u translate -p --no-tablespaces translate > translate_db_backup_20230414.sql`
+ - `mysqldump -u translate -p translate > translate_db_backup_20230414.sql`
+ - or sometimes: `mysqldump -u translate -p --no-tablespaces translate > translate_db_backup_20230414.sql`
 
 **More readings:**
 
