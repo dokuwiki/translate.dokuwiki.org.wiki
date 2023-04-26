@@ -19,7 +19,7 @@
      - retrieve `en/` and others
      - process `.php` and `.txt` files
      - remove and recreate stats
-     - store serialized language data in `..`
+     - store serialized language data in `[datafolder]/<type>/<name>/lang/<langcode>.ser`
 6. Ready for translating. Submit a translation.
    - stores `TranslationUpdateEntity` with id, state:undone, etc
    - stores file with serialized array of `LocalText` objects in `[datafolder]/<type>/<name>/updates/<id>.update`
