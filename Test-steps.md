@@ -12,7 +12,7 @@
      - create local clone in `[datafolder]/<type>/<name>/repository`
      - if success: 
        - reset error count and last update time
-       - if `initialProcessing` it set repository state to 'active' and sent extension ready mail
+       - if `initialProcessing` it set repository state to `active` and sent extension ready mail
      - if repository exists, pull changes and push to fork
    * it updates the serialized language data
      - search the respectively language folders
