@@ -6,20 +6,20 @@
 2. Get activation url from sent mail and use
    - state: `initialProcessing`
 3. use `dokuwiki:updateGit` command
-4. it creates/update folder for the new repository:
-   - if dir not exists, create `[datafolder]/<type>/<name>`
-   - create remote fork (if github) in the account https://github.com/dokuwiki-translate or the test account
-   - create local clone in `[datafolder]/<type>/<name>/repository`
-   - if success: 
-     - reset error count and last update time
-     - if `initialProcessing` it set repository state to 'active' and sent extension ready mail
-   - if repository exists, pull changes and push to fork
-5. it updates the serialized language data
-   - search the respectively language folders
-   - retrieve `en/` and others
-   - process `.php` and `.txt` files
-   - remove and recreate stats
-   - store serialized language data in `..`
+   * it creates/update folder for the new repository:
+     - if dir not exists, create `[datafolder]/<type>/<name>`
+     - create remote fork (if github) in the account https://github.com/dokuwiki-translate or the test account
+     - create local clone in `[datafolder]/<type>/<name>/repository`
+     - if success: 
+       - reset error count and last update time
+       - if `initialProcessing` it set repository state to 'active' and sent extension ready mail
+     - if repository exists, pull changes and push to fork
+   * it updates the serialized language data
+     - search the respectively language folders
+     - retrieve `en/` and others
+     - process `.php` and `.txt` files
+     - remove and recreate stats
+     - store serialized language data in `..`
 6. Ready for translating. Submit a translation.
    - stores `TranslationUpdateEntity` with id, state:undone, etc
    - stores file with serialized array of `LocalText` objects in `[datafolder]/<type>/<name>/updates/<id>.update`
