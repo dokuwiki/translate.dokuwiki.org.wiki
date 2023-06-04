@@ -1,21 +1,31 @@
 The translation tool uses an installed git binary to interact with remote git repositories.
 Single git commands are wrapped in the [GitService](https://github.com/dom-mel/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Git/GitService.php) and the [GitRepository](https://github.com/dom-mel/dokuwiki-translation/blob/master/src/org/dokuwiki/translatorBundle/Services/Git/GitRepository.php).
 
+Also it uses some libraries to interact with the websites of GitHub, GitLab and Bitbucket via their API.
 
+# API for forking and initiating pull/merge requests
 
 ## Token for access to GitHub user account
 At https://github.com/settings/tokens a token can be registered for a GitHub user account, which allows to use the GitHub API as that user by the translation tool. The permission `repo` is enough. The forks are stored in this user account. 
 
-## Separated user account for testing, next to your normal GitHub account
+# SSH access for pushing code
 Pull requests are performed authenticated by a ssh key, while using the git commands. So not directly via the API.
 
+
+## Separated user account for testing, next to your normal GitHub account
 For development purpose it is may helpful to setup a second git account. [This blogpost](http://sampreshan.svashishtha.com/2012/05/20/quicktip-github-multiple-accounts-access-with-ssh/) (see copy below) describes how to setup multiple ssh keys for multiple GitHub accounts.
+
+## Register the public key for your key
+
+ * GitHub: https://github.com/settings/keys
+ * GitLab: https://gitlab.com/-/profile/keys
+ * Bitbucket: https://bitbucket.org/account/settings/ssh-keys/
 
 ### Example multiple account setup
 
 For the test user you create an own ssh key, and add the public key to the GitHub user account of your test user. For more details about setting up ssh: https://help.github.com/en/articles/connecting-to-github-with-ssh
 
-Next, create on your machine a config for ssh in the file: ~/.ssh/config
+Next, create on your machine a config for ssh in the file: `~/.ssh/config` with two blocks per service:
 
     Host github.com
       HostName github.com
@@ -28,14 +38,51 @@ Next, create on your machine a config for ssh in the file: ~/.ssh/config
       User git
       PreferredAuthentications publickey
       IdentityFile ~/.ssh/fileofyourtestaccountkey
+    
+    Host gitlab.com
+      HostName gitlab.com
+      User git
+      PreferredAuthentications publickey
+      IdentityFile ~/.ssh/fileofyourmainkey
+    
+    Host translationtool.gitlab.com
+      HostName gitlab.com
+      User git
+      PreferredAuthentications publickey
+      IdentityFile ~/.ssh/fileofyourtestaccountkey
+    
+    Host bitbucket.org
+      HostName bitbucket.org
+      User git
+      PreferredAuthentications publickey
+      IdentityFile ~/.ssh/fileofyourmainkey
+    
+    Host translationtool.bitbucket.org
+      HostName bitbucket.org
+      User git
+      PreferredAuthentications publickey
+      IdentityFile ~/.ssh/fileofyourtestaccountkey
 
 You can test the connection with:
 
     ssh -T git@translationtool.github.com
+    ssh -T git@translationtool.gitlab.com
+    ssh -T git@translationtool.bitbucket.org
 
-This should return a short message with the name of your test user. If not, the configuration is not complete. 
+This should return a short message with the name of your test user. If not, the configuration is not complete. Respectively:
+```
+Hi translation-tester! You've successfully authenticated, but GitHub does not provide shell access.
+```
 
-    Hi translation-tester! You've successfully authenticated, but GitHub does not provide shell access.
+```
+Welcome to GitLab, @dokuwiki-translation-tester!
+```
+
+```
+authenticated via ssh key.
+
+You can use git to connect to Bitbucket. Shell access is disabled
+```
 
 For more details, a verbose connection test:
 
