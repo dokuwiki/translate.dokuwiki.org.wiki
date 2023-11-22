@@ -1,13 +1,12 @@
-The translation tool has also a set of commands to perform some tasks. Two commands are triggered by using a cronjob.
+Some tasks in the translation tool need to be executed regularly. This is done by using cronjobs calling [[commands]].
 
-See [[Commands]] for the details about the commands.
-
-The translation tool runs two cron jobs, the other commands are for manual administration tasks.
+Jobs are set up for the `translate` user in their personal crontab. They can be edited by calling `crontab -e` as the user.
 
 ```
-10  0 * * * php /var/www/translate/htdocs/app/console dokuwiki:updateDwApi --env=prod
-*/5 * * * * php /var/www/translate/htdocs/app/console dokuwiki:updateGit --env=prod
+10  0 * * * php /var/www/translate/application/bin/console dokuwiki:updateDwApi
+*/5 * * * * php /var/www/translate/application/bin/console dokuwiki:updateGit
 ```
+
 Timing:
- * `10  0 * * *`  runs at 0:10 (midnight) 
- * `*/5 * * * *`  runs every 5 minutes)
+ * `10  0 * * *`  runs 10 minutes after midnight
+ * `*/5 * * * *`  runs every 5 minutes
