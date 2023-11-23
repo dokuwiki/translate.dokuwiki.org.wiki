@@ -14,7 +14,7 @@ Available custom commands for the translation tool:
 
 **Usage**
 ```
-php app/console dokuwiki:add [...your arguments...]
+bin/console dokuwiki:add [...your arguments...]
 ```
 
 The translation tool runs two cron jobs, the other commands are for manual administration tasks.
@@ -27,7 +27,7 @@ For running a command in production you should add ` --env=prod` to the command.
 
 ## Documentation per command
 
- php app/console help **dokuwiki:add**
+ bin/console help **dokuwiki:add**
 ```
 Usage:
  dokuwiki:add [type] [name] [gitUrl] [branch] [popularity] [displayName] [email] [author] [englishreadonly]
@@ -44,7 +44,7 @@ Arguments:
  englishreadonly  If readonly, English translations can not be submitted in the tool
 ```
 
-php app/console help **dokuwiki:deleteRepo**
+bin/console help **dokuwiki:deleteRepo**
 ```
 Usage:
  dokuwiki:deleteRepo type name
@@ -54,7 +54,7 @@ Arguments:
  name  repository name
 ```
 
-php app/console help **dokuwiki:editRepo**
+bin/console help **dokuwiki:editRepo**
 ```
 Usage:
   dokuwiki:editRepo <type> <name> <property> <value>
@@ -66,25 +66,25 @@ Arguments:
   value                    string or true/false
 ```
 
-php app/console help **dokuwiki:updateLanguages**
+bin/console help **dokuwiki:updateLanguages**
 ```
 Usage:
  dokuwiki:updateLanguages
 ```
 
-php app/console help **dokuwiki:setup**
+bin/console help **dokuwiki:setup**
 ```
 Usage:
  dokuwiki:setup
 ```
 
-php app/console help **dokuwiki:showStats**
+bin/console help **dokuwiki:showStats**
 ```
 Usage:
   dokuwiki:showStats
 ```
 
-php app/console help **dokuwiki:softReset**
+bin/console help **dokuwiki:softReset**
 ```
 Usage:
  dokuwiki:softReset type name
@@ -94,13 +94,13 @@ Arguments:
  name  repository name
 ```
 
-php app/console help **dokuwiki:updateGit**
+bin/console help **dokuwiki:updateGit**
 ```
 Usage:
  dokuwiki:updateGit
 ```
 
-php app/console help **dokuwiki:updateDwApi**
+bin/console help **dokuwiki:updateDwApi**
 ```
 Usage:
  dokuwiki:updateDwApi
