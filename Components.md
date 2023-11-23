@@ -10,7 +10,7 @@ https://github.com/dokufreaks/dokuwiki-translation/blob/master/composer.json
 * Assetic: Can serve  files such as CSS, JavaScript and image files, and do combining, compiling and optimizing before serving them.  http://symfony.com/doc/current/cookbook/assetic/index.html http://symfony.com/doc/current/cookbook/assetic/asset_management.html
 * Validation: http://symfony.com/doc/current/book/validation.html
 * Forms: http://symfony.com/doc/current/book/forms.html
-
+* Services: http://symfony.com/doc/current/book/service_container.html
 
 ## Symfony Standard Edition (start of tool)
 
