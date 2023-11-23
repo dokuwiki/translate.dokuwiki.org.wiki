@@ -1,4 +1,4 @@
-All available commands for the Symphony framework could be listed using `php app/console list`
+All available commands for the Symphony framework could be listed using `bin/console list`
 
 Available custom commands for the translation tool:
  * `dokuwiki:add`                      -    Adds a repository
