@@ -12,7 +12,6 @@ Maintenance/development
 * [[Deploying to Production]] is done from GitHub
 * [[Development setup]]
 * [[Maintenance]]
-* (old) [Maintenance](https://www.dokuwiki.org/teams:translate-tool)-HowTo at dokuwiki.org
 * Alternative [[Git interaction]] when setting up development setup
 * [[Test steps]] for checking working of the tool 
 
