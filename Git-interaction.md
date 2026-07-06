@@ -7,7 +7,7 @@ Also it uses some libraries to interact with the websites of GitHub, GitLab and 
 For each service a token can be registered for translation tool's user account, which allows to use the GitHub API as that user by the translation tool. The forks are stored in this user account. Pull/merge requests will be made from this account.
 
 ### Tokens for access the service's user account
- * **GitHub**: At https://github.com/settings/tokens you can make an classic token in the section _Personal access tokens_ > _Tokens(classic)_. The permission `repo` is enough. _TODO: probably it is better to move to a newer type of token, but I have to fiddle out which one meets our purposes the best. Suggestions welcome._
+ * **GitHub**: At https://github.com/settings/tokens you can make an classic token in the section _Personal access tokens_ > _Tokens(classic)_. The permissions `repo` and `delete_repo` are needed. _TODO: probably it is better to move to a newer type of token, but I have to fiddle out which one meets our purposes the best. Suggestions welcome._
 * **GitLab**: At https://gitlab.com/-/profile/personal_access_tokens you can make a token with the scope `api`.
 * **Bitbucket**: 
 
